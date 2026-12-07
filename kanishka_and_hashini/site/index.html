@@ -164,15 +164,24 @@
     background:rgba(240,220,160,0.5);
   }
 
-  /* ---------- BOARDING PASS ---------- */
+  /* ---------- BOARDING PASS (image template based) ---------- */
   #boarding{
     margin-top:22px;
-    background:var(--cream);
+    max-width:620px;
+    margin-left:auto;
+    margin-right:auto;
     opacity:0;
     transform:translateY(24px);
     transition:opacity 0.7s ease, transform 0.7s ease;
     pointer-events:none;
+    aspect-ratio: 1881 / 836;
+    background-image:url('assets/ticket-template.png');
+    background-size:100% 100%;
+    background-repeat:no-repeat;
+    border-radius:0;
+    box-shadow:0 20px 45px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.35);
   }
+  .stage{ max-width:560px; }
   .stage.open #passport{
     transform: scale(0.94) rotateX(8deg);
     opacity:0.88;
@@ -183,224 +192,149 @@
     pointer-events:auto;
   }
 
-  .bp-header{
-    background:linear-gradient(135deg, var(--maroon-2), var(--maroon-1));
-    color:var(--cream);
-    text-align:center;
-    padding:16px 10px 20px;
+  .bp-overlay{
+    position:absolute;
+    /* usable text column: clear of left maroon spine, clear of right perforation+stub+barcode */
+    left:9.5%;
+    right:28%;
+    top:3%;
+    bottom:3%;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    font-family:'EB Garamond', serif;
+    color:var(--maroon-2);
+  }
+
+  /* left maroon spine label, running vertically like a ticket edge */
+  .bp-spine{
+    position:absolute;
+    left:1.3%;
+    top:50%;
+    transform:translateY(-50%) rotate(180deg);
+    writing-mode:vertical-rl;
     font-family:'Cinzel', serif;
     font-weight:700;
-    letter-spacing:4px;
-    font-size:clamp(1.1rem, 4.6vw, 1.4rem);
-    position:relative;
-    clip-path: polygon(0 0, 100% 0, 100% 78%, 92% 100%, 0 100%);
+    letter-spacing:2px;
+    font-size:clamp(0.42rem, 1.3vw, 0.68rem);
+    color:var(--cream);
+    white-space:nowrap;
+    max-height:94%;
+    overflow:hidden;
   }
-  .bp-header .sub{
-    display:block;
-    font-family:'EB Garamond', serif;
-    font-weight:400;
-    letter-spacing:1px;
-    font-size:0.72rem;
-    margin-top:4px;
-    color:var(--gold-light);
-    text-transform:none;
-  }
-
-  .bp-body{
-    position:relative;
-    padding:20px 22px 18px;
-    background-color:var(--cream);
-    background-image:
-      radial-gradient(circle at 85% 15%, rgba(143,32,41,0.07), transparent 40%),
-      url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><g fill="%23c76f5a" opacity="0.55"><path d="M70 90c20-14 55-18 75-6 14 8 16 24 4 32 18 4 30 20 22 34-10 16-34 16-50 8-4 16-22 26-38 20-18-6-24-26-14-40-14-6-20-22-10-34 4-6 7-10 11-14z"/><path d="M230 60c26-10 58-2 70 20 10 18 2 38-16 44 12 10 12 28-2 36-18 10-40 0-48-18-16 2-32-8-34-26-2-14 8-28 22-34 2-8 4-16 8-22z"/><path d="M90 230c22-8 48 2 56 22 6 16-2 32-18 36 8 14 0 32-16 36-20 6-38-8-40-28-16 0-28-14-26-30 2-14 14-24 28-26 4-4 10-8 16-10z"/><path d="M250 260c24-12 54-4 64 18 8 18-2 36-20 40 6 16-4 32-22 34-20 2-34-12-34-30-16-2-26-16-22-32 4-14 18-24 34-30z"/><path d="M130 380c18-10 42-4 50 14 6 14-2 28-18 30 4 12-4 24-18 24-16 0-26-12-24-26-12-2-20-14-16-26 2-8 10-14 18-16z"/><path d="M60 150c10-6 24-2 28 8 4 10-2 18-12 20 2 8-4 16-14 14-10-2-14-12-10-20-8-2-12-10-8-16 2-4 10-8 16-6z"/></g></svg>');
-    background-size:auto, 340px 420px;
-    background-position:center, 70% 30%;
-    background-repeat:no-repeat, no-repeat;
-  }
-  .bp-toprow{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    font-family:'Cinzel', serif;
-    font-size:0.68rem;
-    letter-spacing:1.5px;
-    color:var(--maroon-2);
-    text-transform:uppercase;
-    margin-bottom:10px;
-  }
-  .bp-toprow div{line-height:1.5;}
-  .bp-toprow .label{color:#9c8463; font-size:0.62rem;}
 
   .bp-names{
-    position:relative;
     text-align:center;
-    margin:6px 0 14px;
+    padding-right:14%; /* keep clear of the postmark stamp */
   }
   .bp-names .names{
     font-family:'Alex Brush', cursive;
-    font-size:clamp(2.1rem, 10vw, 2.7rem);
+    font-size:clamp(1rem, 3.6vw, 2rem);
     color:var(--maroon-3);
-    line-height:1.2;
+    line-height:1;
   }
   .bp-names .heart{
     color:var(--gold);
-    font-size:0.6em;
+    font-size:0.55em;
     vertical-align:middle;
-    margin:0 6px;
-  }
-  .postmark{
-    position:absolute;
-    top:-8px;
-    right:4px;
-    width:72px;
-    height:72px;
-    opacity:0.82;
-    transform:rotate(-8deg);
+    margin:0 3px;
   }
 
-  .bp-divider{
-    border:none;
-    border-top:1px dashed #c7a96f;
-    margin:14px 0;
-  }
-
-  .bp-line{
+  .bp-parents{
     text-align:center;
-    font-size:0.92rem;
-    line-height:1.7;
-    margin:4px 0;
+    font-size:clamp(0.4rem, 1.15vw, 0.66rem);
+    line-height:1.4;
   }
-  .bp-line.strong{
+  .bp-parents p{margin:0.15em 0;}
+  .bp-parents .lbl{
+    letter-spacing:0.5px;
+    color:#8a6d3f;
+  }
+  .bp-parents .nm{
     font-family:'Cinzel', serif;
     font-weight:700;
-    letter-spacing:1px;
+    letter-spacing:0.3px;
     color:var(--maroon-2);
   }
-  .bp-small{
-    text-align:center;
-    font-size:0.78rem;
-    color:#6b5840;
-    letter-spacing:0.3px;
+  .bp-parents .vlg{
+    font-size:0.85em;
+    color:#8a6d3f;
   }
 
   .honoree-box{
     text-align:center;
-    margin:16px 0;
-    padding:14px 10px;
-    border:1px solid rgba(143,32,41,0.25);
-    border-radius:8px;
-    background:rgba(217,178,95,0.08);
   }
   .honoree-box .lead{
-    font-size:0.78rem;
-    letter-spacing:1px;
+    font-size:clamp(0.35rem, 1vw, 0.52rem);
+    letter-spacing:0.8px;
     color:#8a6d3f;
     text-transform:uppercase;
-    margin-bottom:6px;
+    line-height:1.3;
+    margin-bottom:0.15em;
   }
   .honoree-box .guest-name{
     font-family:'Playfair Display', serif;
     font-weight:700;
-    font-size:clamp(1.15rem, 5vw, 1.4rem);
+    font-size:clamp(0.62rem, 2vw, 1.05rem);
     color:var(--maroon-1);
+    line-height:1.1;
+  }
+  .honoree-box .fam{
+    font-size:clamp(0.35rem, 1vw, 0.52rem);
+    color:#8a6d3f;
+    margin-top:0.15em;
+    line-height:1.3;
   }
 
   .bp-details{
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:14px 10px;
-    margin-top:16px;
+    gap:0.3em 1em;
     font-family:'Cinzel', serif;
+    text-align:center;
   }
   .bp-details .full{grid-column:1 / -1;}
   .bp-details .k{
-    font-size:0.6rem;
-    letter-spacing:1.5px;
+    font-size:clamp(0.32rem, 0.95vw, 0.46rem);
+    letter-spacing:0.8px;
     color:#9c8463;
     text-transform:uppercase;
-    margin-bottom:3px;
   }
   .bp-details .v{
-    font-size:0.88rem;
+    font-size:clamp(0.4rem, 1.25vw, 0.64rem);
     font-weight:700;
     color:var(--maroon-2);
-    letter-spacing:0.5px;
   }
 
   .bp-rsvp{
     text-align:center;
-    margin-top:18px;
-    font-size:0.85rem;
+    font-size:clamp(0.32rem, 0.95vw, 0.5rem);
     color:#6b5840;
   }
   .bp-rsvp a{
     color:var(--maroon-2);
     font-weight:700;
     text-decoration:none;
-    border-bottom:1px solid var(--maroon-2);
   }
 
-  /* perforation + stub */
-  .bp-stub-wrap{
-    position:relative;
-    border-top:2px dashed #b99a63;
-    padding-top:0;
-  }
-  .bp-stub-wrap::before{
-    content:"";
+  .bp-stub-date{
     position:absolute;
-    top:-9px; left:-22px;
-    width:18px;height:18px;
-    background:#1a1a1a;
-    border-radius:50%;
+    right:6%;
+    bottom:8%;
+    text-align:center;
   }
-  .bp-stub-wrap::after{
-    content:"";
-    position:absolute;
-    top:-9px; right:-22px;
-    width:18px;height:18px;
-    background:#1a1a1a;
-    border-radius:50%;
-  }
-  .bp-stub{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:14px 22px 18px;
-    background:var(--cream-2);
-  }
-  .bp-stub .barcode{
-    display:flex;
-    gap:2px;
-    height:34px;
-    align-items:flex-end;
-  }
-  .bp-stub .barcode span{
-    width:2px;
-    background:var(--maroon-1);
-  }
-  .bp-stub .flight-date{
-    text-align:right;
-    line-height:1.1;
-  }
-  .bp-stub .flight-date .num-box{
+  .bp-stub-date .num-box{
     display:inline-block;
     font-family:'Cinzel', serif;
     font-weight:900;
-    font-size:1.7rem;
+    font-size:clamp(0.9rem, 2.8vw, 1.6rem);
     color:var(--maroon-2);
-    border:2px solid var(--maroon-2);
-    border-radius:6px;
-    padding:2px 10px;
-    transform:rotate(-3deg);
   }
-  .bp-stub .flight-date small{
+  .bp-stub-date small{
     display:block;
-    font-size:0.6rem;
-    font-weight:500;
-    letter-spacing:1.5px;
+    font-size:clamp(0.3rem, 0.8vw, 0.44rem);
+    letter-spacing:1px;
     color:#8a6d3f;
-    margin-top:4px;
   }
 
   .footer-note{
@@ -412,8 +346,8 @@
     font-family:'EB Garamond', serif;
   }
 
-  @media (max-width:360px){
-    .bp-body{padding:18px 14px;}
+  @media (max-width:420px){
+    .bp-names .names{font-size:clamp(1rem, 4.6vw, 1.4rem);}
   }
 </style>
 </head>
@@ -483,63 +417,25 @@
     </div>
   </div>
 
-  <!-- BOARDING PASS -->
+  <!-- BOARDING PASS (background image template) -->
   <div class="card" id="boarding">
-    <div class="bp-header">
-      BOARDING PASS
-      <span class="sub">Love Airways &bull; Homecoming of Kanishka &amp; Hashini</span>
-    </div>
+    <div class="bp-spine">HOMECOMING &middot; BOARDING PASS</div>
 
-    <div class="bp-body">
-      <div class="bp-toprow">
-        <div><span class="label">Passenger</span><br><span id="guestLine">Mr. &amp; Mrs. Guest</span></div>
-        <div style="text-align:right"><span class="label">Join Us</span><br>In our greatest adventure yet!</div>
-      </div>
-
+    <div class="bp-overlay">
       <div class="bp-names">
-        <svg class="postmark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="50" cy="50" r="44" fill="none" stroke="#7a1b23" stroke-width="2"/>
-          <circle cx="50" cy="50" r="37" fill="none" stroke="#7a1b23" stroke-width="1"/>
-          <path id="pmTop" d="M 14 50 A 36 36 0 0 1 86 50" fill="none"/>
-          <path id="pmBot" d="M 86 52 A 36 36 0 0 1 14 52" fill="none"/>
-          <text font-family="'Cinzel',serif" font-size="9.5" font-weight="700" fill="#7a1b23" letter-spacing="2">
-            <textPath href="#pmTop" startOffset="50%" text-anchor="middle">AIR MAIL</textPath>
-          </text>
-          <text font-family="'Cinzel',serif" font-size="8" font-weight="700" fill="#7a1b23" letter-spacing="1.5">
-            <textPath href="#pmBot" startOffset="50%" text-anchor="middle">LOVE AIRWAYS</textPath>
-          </text>
-          <g transform="translate(50,50) rotate(-15)">
-            <path d="M-16 1 L-4 -1 L1 -9 L3 -9 L2 -1 L10 -2 L15 -5 L17 -3 L12 1 L17 3 L15 5 L10 4 L2 3 L3 11 L1 11 L-4 3 L-16 1Z" fill="#7a1b23"/>
-          </g>
-          <path d="M18 70 Q50 78 82 70" stroke="#7a1b23" stroke-width="1.2" fill="none" opacity="0.8"/>
-          <path d="M18 76 Q50 84 82 76" stroke="#7a1b23" stroke-width="1.2" fill="none" opacity="0.6"/>
-        </svg>
         <div class="names">Kanishka <span class="heart">&#10084;</span> Hashini</div>
       </div>
 
-      <hr class="bp-divider">
-
-      <p class="bp-line">Son of</p>
-      <p class="bp-line strong">Mr. &amp; Mrs. Priyantha Anuruddha</p>
-      <p class="bp-small">(Polgahawela)</p>
-
-      <p class="bp-line" style="margin-top:12px;">Daughter of</p>
-      <p class="bp-line strong">Mr. &amp; Mrs. Sarath Premachandra</p>
-      <p class="bp-small">(Gokarella)</p>
-
-      <hr class="bp-divider">
-
-      <p class="bp-small" style="text-align:center;">
-        Together with their families<br>
-        request the pleasure of the company of
-      </p>
-
-      <div class="honoree-box">
-        <div class="lead">Esteemed Guest</div>
-        <div class="guest-name" id="guestName">Mr. &amp; Mrs. Guest</div>
+      <div class="bp-parents">
+        <p><span class="lbl">Son of</span> <span class="nm">Mr. &amp; Mrs. Priyantha Anuruddha</span> <span class="vlg">(Polgahawela)</span></p>
+        <p><span class="lbl">Daughter of</span> <span class="nm">Mr. &amp; Mrs. Sarath Premachandra</span> <span class="vlg">(Gokarella)</span></p>
       </div>
 
-      <p class="bp-small" style="text-align:center;">&amp; Family<br>at the Homecoming of their children</p>
+      <div class="honoree-box">
+        <div class="lead">Together with their families, request the pleasure of the company of</div>
+        <div class="guest-name" id="guestName">Mr. &amp; Mrs. Guest</div>
+        <div class="fam">&amp; Family, at the Homecoming of their children</div>
+      </div>
 
       <div class="bp-details">
         <div>
@@ -548,7 +444,7 @@
         </div>
         <div>
           <div class="k">Boarding Time</div>
-          <div class="v">10.00 AM &ndash; 4.00 PM</div>
+          <div class="v">10.00 AM&ndash;4.00 PM</div>
         </div>
         <div class="full">
           <div class="k">Venue</div>
@@ -561,11 +457,9 @@
       </div>
     </div>
 
-    <div class="bp-stub-wrap">
-      <div class="bp-stub">
-        <div class="barcode" id="barcode"></div>
-        <div class="flight-date"><span class="num-box">26</span><small>DECEMBER 2026</small></div>
-      </div>
+    <div class="bp-stub-date">
+      <span class="num-box">26</span>
+      <small>DEC 2026</small>
     </div>
   </div>
 
@@ -573,18 +467,6 @@
 </div>
 
 <script>
-  // build a pseudo-random barcode
-  (function(){
-    var bc = document.getElementById('barcode');
-    var widths = [1,1,2,1,3,1,1,2,1,1,3,2,1,1,2,1,1,3,1,2,1,1,2,1];
-    widths.forEach(function(w,i){
-      var bar = document.createElement('span');
-      bar.style.width = w + 'px';
-      bar.style.height = (18 + (i % 3) * 6) + 'px';
-      bc.appendChild(bar);
-    });
-  })();
-
   function getParam(name){
     var params = new URLSearchParams(window.location.search);
     return params.get(name);
@@ -609,7 +491,6 @@
       }
     }
     document.getElementById('guestName').innerHTML = display;
-    document.getElementById('guestLine').innerHTML = display;
   })();
 
   function openInvite(){
