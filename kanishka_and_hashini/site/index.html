@@ -6,7 +6,7 @@
 <title>Kanishka & Hashini - Homecoming Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Great+Vibes&family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Great+Vibes&family=Alex+Brush&family=Cinzel:wght@500;700;900&family=Libre+Baskerville:wght@700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
     --maroon-1:#5a0f17;
@@ -14,6 +14,8 @@
     --maroon-3:#8f2029;
     --gold:#d9b25f;
     --gold-light:#f0dca0;
+    --silver:#d7d9dc;
+    --silver-dim:#aeb2b8;
     --cream:#faf3e8;
     --cream-2:#f3e8d6;
   }
@@ -51,8 +53,13 @@
     cursor:pointer;
     aspect-ratio: 3 / 4.6;
     background:
-      radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.08), transparent 55%),
-      linear-gradient(135deg, var(--maroon-3), var(--maroon-1) 60%, #4a0c12);
+      radial-gradient(ellipse at 28% 16%, rgba(255,255,255,0.14), transparent 45%),
+      radial-gradient(ellipse at 100% 100%, rgba(0,0,0,0.35), transparent 50%),
+      linear-gradient(135deg, var(--maroon-3), var(--maroon-1) 55%, #3e0a10);
+    box-shadow:
+      0 20px 45px rgba(0,0,0,0.55), 0 2px 8px rgba(0,0,0,0.4),
+      inset 0 0 0 1px rgba(0,0,0,0.5),
+      inset 0 0 70px rgba(0,0,0,0.55);
     transition: transform 0.6s cubic-bezier(.4,.2,.2,1), opacity 0.6s ease;
     transform-style:preserve-3d;
   }
@@ -61,15 +68,17 @@
     content:"";
     position:absolute;inset:0;
     background-image:
-      repeating-linear-gradient(115deg, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 1px, transparent 2px, transparent 4px),
-      repeating-linear-gradient(25deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 2px, transparent 3px);
+      repeating-linear-gradient(118deg, rgba(0,0,0,0.12) 0px, rgba(0,0,0,0.12) 1px, transparent 2px, transparent 4px),
+      repeating-linear-gradient(28deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 2px, transparent 3px),
+      repeating-linear-gradient(70deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 3px, transparent 6px);
     mix-blend-mode:overlay;
     pointer-events:none;
   }
-  #passport .border-frame{
-    position:absolute; inset:14px;
-    border:1.5px solid rgba(217,178,95,0.55);
-    border-radius:10px;
+  #passport::after{
+    /* vignette */
+    content:"";
+    position:absolute;inset:0;
+    box-shadow:inset 0 0 90px 10px rgba(0,0,0,0.5);
     pointer-events:none;
   }
   #passport .content{
@@ -83,12 +92,12 @@
     color:var(--gold-light);
   }
   .passport-title{
-    font-family:'Cinzel', serif;
-    font-weight:900;
-    letter-spacing:4px;
-    font-size:clamp(1.9rem, 8vw, 2.5rem);
-    color:var(--gold-light);
-    text-shadow:0 1px 0 rgba(255,255,255,0.25), 0 2px 6px rgba(0,0,0,0.5);
+    font-family:'Libre Baskerville', serif;
+    font-weight:700;
+    letter-spacing:3px;
+    font-size:clamp(2rem, 8.5vw, 2.65rem);
+    color:var(--silver);
+    text-shadow:0 1px 0 rgba(255,255,255,0.35), 0 2px 8px rgba(0,0,0,0.6);
     margin:0;
   }
   .passport-subtitle{
@@ -96,8 +105,8 @@
     font-weight:500;
     letter-spacing:2.5px;
     font-size:clamp(0.68rem, 2.6vw, 0.82rem);
-    color:var(--gold);
-    margin-top:6px;
+    color:var(--silver-dim);
+    margin-top:8px;
   }
 
   .emblem{
@@ -117,7 +126,7 @@
   }
   .passport-amp{
     display:block;
-    font-family:'Great Vibes', cursive;
+    font-family:'Alex Brush', cursive;
     font-size:1.4em;
     color:var(--gold);
     margin:2px 0;
@@ -178,12 +187,13 @@
     background:linear-gradient(135deg, var(--maroon-2), var(--maroon-1));
     color:var(--cream);
     text-align:center;
-    padding:16px 10px 14px;
+    padding:16px 10px 20px;
     font-family:'Cinzel', serif;
     font-weight:700;
     letter-spacing:4px;
     font-size:clamp(1.1rem, 4.6vw, 1.4rem);
     position:relative;
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 92% 100%, 0 100%);
   }
   .bp-header .sub{
     display:block;
@@ -199,9 +209,13 @@
   .bp-body{
     position:relative;
     padding:20px 22px 18px;
+    background-color:var(--cream);
     background-image:
       radial-gradient(circle at 85% 15%, rgba(143,32,41,0.07), transparent 40%),
-      linear-gradient(var(--cream), var(--cream));
+      url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><g fill="%23c76f5a" opacity="0.55"><path d="M70 90c20-14 55-18 75-6 14 8 16 24 4 32 18 4 30 20 22 34-10 16-34 16-50 8-4 16-22 26-38 20-18-6-24-26-14-40-14-6-20-22-10-34 4-6 7-10 11-14z"/><path d="M230 60c26-10 58-2 70 20 10 18 2 38-16 44 12 10 12 28-2 36-18 10-40 0-48-18-16 2-32-8-34-26-2-14 8-28 22-34 2-8 4-16 8-22z"/><path d="M90 230c22-8 48 2 56 22 6 16-2 32-18 36 8 14 0 32-16 36-20 6-38-8-40-28-16 0-28-14-26-30 2-14 14-24 28-26 4-4 10-8 16-10z"/><path d="M250 260c24-12 54-4 64 18 8 18-2 36-20 40 6 16-4 32-22 34-20 2-34-12-34-30-16-2-26-16-22-32 4-14 18-24 34-30z"/><path d="M130 380c18-10 42-4 50 14 6 14-2 28-18 30 4 12-4 24-18 24-16 0-26-12-24-26-12-2-20-14-16-26 2-8 10-14 18-16z"/><path d="M60 150c10-6 24-2 28 8 4 10-2 18-12 20 2 8-4 16-14 14-10-2-14-12-10-20-8-2-12-10-8-16 2-4 10-8 16-6z"/></g></svg>');
+    background-size:auto, 340px 420px;
+    background-position:center, 70% 30%;
+    background-repeat:no-repeat, no-repeat;
   }
   .bp-toprow{
     display:flex;
@@ -218,12 +232,13 @@
   .bp-toprow .label{color:#9c8463; font-size:0.62rem;}
 
   .bp-names{
+    position:relative;
     text-align:center;
     margin:6px 0 14px;
   }
   .bp-names .names{
-    font-family:'Great Vibes', cursive;
-    font-size:clamp(2rem, 10vw, 2.6rem);
+    font-family:'Alex Brush', cursive;
+    font-size:clamp(2.1rem, 10vw, 2.7rem);
     color:var(--maroon-3);
     line-height:1.2;
   }
@@ -232,6 +247,15 @@
     font-size:0.6em;
     vertical-align:middle;
     margin:0 6px;
+  }
+  .postmark{
+    position:absolute;
+    top:-8px;
+    right:4px;
+    width:72px;
+    height:72px;
+    opacity:0.82;
+    transform:rotate(-8deg);
   }
 
   .bp-divider{
@@ -356,12 +380,19 @@
     background:var(--maroon-1);
   }
   .bp-stub .flight-date{
-    font-family:'Cinzel', serif;
-    font-weight:900;
-    font-size:1.6rem;
-    color:var(--maroon-2);
     text-align:right;
     line-height:1.1;
+  }
+  .bp-stub .flight-date .num-box{
+    display:inline-block;
+    font-family:'Cinzel', serif;
+    font-weight:900;
+    font-size:1.7rem;
+    color:var(--maroon-2);
+    border:2px solid var(--maroon-2);
+    border-radius:6px;
+    padding:2px 10px;
+    transform:rotate(-3deg);
   }
   .bp-stub .flight-date small{
     display:block;
@@ -369,6 +400,7 @@
     font-weight:500;
     letter-spacing:1.5px;
     color:#8a6d3f;
+    margin-top:4px;
   }
 
   .footer-note{
@@ -391,28 +423,50 @@
 
   <!-- PASSPORT COVER -->
   <div class="card" id="passport" onclick="openInvite()">
-    <div class="border-frame"></div>
     <div class="content">
       <div class="passport-title">PASSPORT</div>
       <div class="passport-subtitle">Homecoming Invitation</div>
 
       <svg class="emblem" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="100" cy="100" r="78" stroke="#f0dca0" stroke-width="2" stroke-dasharray="4 5" opacity="0.8"/>
-        <g opacity="0.55" fill="#f0dca0">
-          <path d="M55 70 C70 55, 95 50, 115 58 C105 62, 95 68, 92 78 C85 75, 70 74, 55 70Z"/>
-          <path d="M125 60 C140 65, 150 80, 148 98 C142 90, 134 84, 124 83 C126 75, 127 67, 125 60Z"/>
-          <path d="M60 120 C65 135, 80 145, 98 143 C92 136, 88 127, 90 117 C80 120, 68 120, 60 120Z"/>
-          <path d="M130 118 C145 122, 155 135, 152 150 C145 143, 136 139, 127 140 C130 133, 131 125, 130 118Z"/>
-          <path d="M95 90 C105 88, 118 92, 122 102 C114 100, 104 102, 98 108 C96 101, 95 95, 95 90Z"/>
+        <!-- orbit ring -->
+        <circle cx="96" cy="100" r="76" stroke="#d7d9dc" stroke-width="1.6" stroke-dasharray="3 5" opacity="0.75"/>
+
+        <!-- world map continents (simplified recognizable silhouettes) -->
+        <g fill="#c7cace" opacity="0.9">
+          <!-- North America -->
+          <path d="M48 58 C54 50 66 48 74 52 C80 55 82 62 78 68 C84 70 88 76 84 82 C78 86 70 84 66 88 C62 92 56 90 54 84 C48 82 44 76 46 70 C42 66 44 60 48 58Z"/>
+          <!-- South America -->
+          <path d="M72 100 C78 98 84 102 85 110 C87 120 84 130 80 138 C77 144 71 146 68 140 C65 132 66 122 68 114 C66 108 67 102 72 100Z"/>
+          <!-- Europe -->
+          <path d="M108 54 C114 50 122 51 126 56 C130 52 136 53 137 58 C139 62 136 66 131 66 C133 70 129 74 124 72 C120 76 114 73 114 68 C110 67 107 63 108 58 C106 56 106 55 108 54Z"/>
+          <!-- Africa -->
+          <path d="M112 76 C120 74 128 78 130 86 C133 96 131 108 126 118 C123 126 117 132 112 128 C108 122 110 112 108 102 C104 94 106 84 112 76Z"/>
+          <!-- Asia -->
+          <path d="M140 54 C150 50 162 52 170 58 C176 62 178 70 172 74 C176 78 174 84 168 84 C170 90 164 94 158 90 C152 94 146 90 146 84 C140 82 136 76 138 70 C134 66 136 58 140 54Z"/>
+          <!-- Australia -->
+          <path d="M152 112 C160 110 168 113 170 120 C172 126 166 131 158 130 C152 129 148 124 150 118 C149 115 150 113 152 112Z"/>
         </g>
-        <g transform="translate(100,102) rotate(-18)">
-          <path d="M-48 0 L-18 -4 L0 -22 L8 -20 L0 -4 L22 -6 L34 -14 L40 -10 L30 2 L40 6 L34 14 L22 8 L0 6 L8 22 L0 24 L-18 6 Z"
-                fill="#efe0b4" stroke="#caa84f" stroke-width="1"/>
+
+        <!-- dashed flight route across the globe -->
+        <path d="M40 112 Q96 70 156 92" stroke="#eef0f2" stroke-width="1.4" stroke-dasharray="2.5 5" opacity="0.85"/>
+
+        <!-- main die-cut jet, silver foil -->
+        <g transform="translate(96,100) rotate(-12)">
+          <path d="M-54 2
+                   L-10 -3
+                   L4 -26 L11 -26 L9 -4
+                   L34 -7 L50 -16 L56 -10 L42 2
+                   L56 7 L50 14 L34 10 L9 7
+                   L11 29 L4 29 L-10 6
+                   L-54 2 Z"
+                fill="#e7e9eb" stroke="#9aa0a8" stroke-width="1"/>
+          <circle cx="-2" cy="2" r="1.6" fill="#8a9099"/>
         </g>
-        <path d="M22 100 A78 78 0 0 1 150 55" stroke="#f0dca0" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.7"/>
-        <g transform="translate(150,55) rotate(-35)">
-          <path d="M0 -10 L4 0 L16 4 L16 7 L4 5 L0 15 L4 17 L4 19 L-2 18 L-5 10 L-9 18 L-13 18 L-11 10 L-15 5 L-15 2 L-9 4 L-5 -6 Z"
-                fill="#f0dca0" opacity="0.9"/>
+
+        <!-- small distant plane along its own path -->
+        <g transform="translate(158,60) rotate(-40) scale(0.55)">
+          <path d="M-30 1 L-6 -2 L2 -15 L6 -15 L5 -2 L19 -4 L28 -9 L31 -6 L24 1 L31 4 L28 7 L19 5 L5 3 L6 16 L2 16 L-6 4 L-30 1 Z"
+                fill="#d7d9dc" opacity="0.95"/>
         </g>
       </svg>
 
@@ -443,6 +497,23 @@
       </div>
 
       <div class="bp-names">
+        <svg class="postmark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="44" fill="none" stroke="#7a1b23" stroke-width="2"/>
+          <circle cx="50" cy="50" r="37" fill="none" stroke="#7a1b23" stroke-width="1"/>
+          <path id="pmTop" d="M 14 50 A 36 36 0 0 1 86 50" fill="none"/>
+          <path id="pmBot" d="M 86 52 A 36 36 0 0 1 14 52" fill="none"/>
+          <text font-family="'Cinzel',serif" font-size="9.5" font-weight="700" fill="#7a1b23" letter-spacing="2">
+            <textPath href="#pmTop" startOffset="50%" text-anchor="middle">AIR MAIL</textPath>
+          </text>
+          <text font-family="'Cinzel',serif" font-size="8" font-weight="700" fill="#7a1b23" letter-spacing="1.5">
+            <textPath href="#pmBot" startOffset="50%" text-anchor="middle">LOVE AIRWAYS</textPath>
+          </text>
+          <g transform="translate(50,50) rotate(-15)">
+            <path d="M-16 1 L-4 -1 L1 -9 L3 -9 L2 -1 L10 -2 L15 -5 L17 -3 L12 1 L17 3 L15 5 L10 4 L2 3 L3 11 L1 11 L-4 3 L-16 1Z" fill="#7a1b23"/>
+          </g>
+          <path d="M18 70 Q50 78 82 70" stroke="#7a1b23" stroke-width="1.2" fill="none" opacity="0.8"/>
+          <path d="M18 76 Q50 84 82 76" stroke="#7a1b23" stroke-width="1.2" fill="none" opacity="0.6"/>
+        </svg>
         <div class="names">Kanishka <span class="heart">&#10084;</span> Hashini</div>
       </div>
 
@@ -493,7 +564,7 @@
     <div class="bp-stub-wrap">
       <div class="bp-stub">
         <div class="barcode" id="barcode"></div>
-        <div class="flight-date">26<small>DECEMBER 2026</small></div>
+        <div class="flight-date"><span class="num-box">26</span><small>DECEMBER 2026</small></div>
       </div>
     </div>
   </div>
