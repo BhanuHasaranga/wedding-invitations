@@ -6,7 +6,7 @@
 <title>Kanishka & Hashini - Homecoming Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Great+Vibes&family=Alex+Brush&family=Cinzel:wght@500;700;900&family=Libre+Baskerville:wght@700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Great+Vibes&family=Alex+Brush&family=Cinzel:wght@500;700;900&family=Libre+Baskerville:wght@700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --maroon-1:#5a0f17;
@@ -179,6 +179,16 @@
     border-radius:14px;
     box-shadow:0 20px 45px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.35);
   }
+  #boarding::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(0,0,0,0.025) 0px, rgba(0,0,0,0.025) 1px, transparent 2px, transparent 4px),
+      repeating-linear-gradient(25deg, rgba(255,255,255,0.35) 0px, rgba(255,255,255,0.35) 1px, transparent 2px, transparent 3px);
+    mix-blend-mode:overlay;
+    pointer-events:none;
+    z-index:4;
+  }
   .stage{ max-width:560px; }
   .stage.open #passport{
     transform: scale(0.94) rotateX(8deg);
@@ -315,10 +325,10 @@
   }
   .bp-names .heart{
     display:inline-block;
-    width:0.5em;
-    height:0.42em;
+    width:0.68em;
+    height:0.44em;
     vertical-align:middle;
-    margin:0 2px;
+    margin:0 1px;
     position:relative;
     top:-0.05em;
   }
@@ -473,13 +483,13 @@
     line-height:1.5;
   }
   .bp-stub-date{
-    font-family:'Montserrat','EB Garamond', sans-serif;
+    font-family:'Oswald', sans-serif;
   }
   .bp-stub-date .month{
     display:block;
-    font-weight:700;
-    letter-spacing:1px;
-    font-size:clamp(0.75rem, 2.6vw, 1.3rem);
+    font-weight:600;
+    letter-spacing:1.5px;
+    font-size:clamp(0.78rem, 2.7vw, 1.35rem);
     color:#1a1a1a;
     margin-bottom:4%;
     text-transform:uppercase;
@@ -601,9 +611,13 @@
 
       <div class="bp-names">
         <div class="names">Kanishka
-          <svg class="heart" viewBox="0 0 40 34" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 31 C6 21 2 13 2 8 C2 3 6 1 10 1 C14 1 18 4 20 9 C22 4 26 1 30 1 C34 1 38 3 38 8 C38 13 34 21 20 31 Z"
+          <svg class="heart" viewBox="0 0 54 34" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 16 C12 12 15 10 17 9.5"
+                  fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M27 31 C13 21 9 13 9 8 C9 3 13 1 17 1 C21 1 25 4 27 9 C29 4 33 1 37 1 C41 1 45 3 45 8 C45 13 41 21 27 31 Z"
                   fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M37 9.5 C39 10 42 12 46 16"
+                  fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
           Hashini</div>
       </div>
