@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanishka & Hashini - Homecoming Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Great+Vibes&family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon-1:#5a0f17;
+    --maroon-2:#7a1b23;
+    --maroon-3:#8f2029;
+    --gold:#d9b25f;
+    --gold-light:#f0dca0;
+    --cream:#faf3e8;
+    --cream-2:#f3e8d6;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;
+    background:#1a1a1a;
+    font-family:'EB Garamond', serif;
+    min-height:100%;
+    color:var(--maroon-1);
+  }
+  body{
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:30px 12px 70px;
+  }
+  .stage{
+    width:100%;
+    max-width:460px;
+    position:relative;
+  }
+
+  /* ---------- shared card look ---------- */
+  .card{
+    position:relative;
+    width:100%;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 20px 45px rgba(0,0,0,0.55), 0 2px 8px rgba(0,0,0,0.4);
+  }
+
+  /* ---------- PASSPORT COVER ---------- */
+  #passport{
+    cursor:pointer;
+    aspect-ratio: 3 / 4.6;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.08), transparent 55%),
+      linear-gradient(135deg, var(--maroon-3), var(--maroon-1) 60%, #4a0c12);
+    transition: transform 0.6s cubic-bezier(.4,.2,.2,1), opacity 0.6s ease;
+    transform-style:preserve-3d;
+  }
+  #passport::before{
+    /* leather grain texture */
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 1px, transparent 2px, transparent 4px),
+      repeating-linear-gradient(25deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 2px, transparent 3px);
+    mix-blend-mode:overlay;
+    pointer-events:none;
+  }
+  #passport .border-frame{
+    position:absolute; inset:14px;
+    border:1.5px solid rgba(217,178,95,0.55);
+    border-radius:10px;
+    pointer-events:none;
+  }
+  #passport .content{
+    position:relative;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    padding:9% 8% 6%;
+    color:var(--gold-light);
+  }
+  .passport-title{
+    font-family:'Cinzel', serif;
+    font-weight:900;
+    letter-spacing:4px;
+    font-size:clamp(1.9rem, 8vw, 2.5rem);
+    color:var(--gold-light);
+    text-shadow:0 1px 0 rgba(255,255,255,0.25), 0 2px 6px rgba(0,0,0,0.5);
+    margin:0;
+  }
+  .passport-subtitle{
+    font-family:'Cinzel', serif;
+    font-weight:500;
+    letter-spacing:2.5px;
+    font-size:clamp(0.68rem, 2.6vw, 0.82rem);
+    color:var(--gold);
+    margin-top:6px;
+  }
+
+  .emblem{
+    margin:9% 0 7%;
+    width:62%;
+    max-width:210px;
+  }
+
+  .passport-names{
+    font-family:'Cinzel', serif;
+    font-weight:700;
+    letter-spacing:2px;
+    font-size:clamp(1.3rem, 6.5vw, 1.7rem);
+    line-height:1.45;
+    color:var(--gold-light);
+    text-shadow:0 1px 0 rgba(255,255,255,0.2), 0 2px 6px rgba(0,0,0,0.5);
+  }
+  .passport-amp{
+    display:block;
+    font-family:'Great Vibes', cursive;
+    font-size:1.4em;
+    color:var(--gold);
+    margin:2px 0;
+  }
+  .passport-tagline{
+    margin-top:auto;
+    padding-top:6%;
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:clamp(0.78rem, 3vw, 0.95rem);
+    letter-spacing:1px;
+    color:var(--gold-light);
+  }
+  .passport-date{
+    font-family:'Cinzel', serif;
+    font-weight:700;
+    letter-spacing:1.5px;
+    font-size:clamp(0.85rem, 3.4vw, 1rem);
+    margin-top:10px;
+    color:var(--gold);
+  }
+  .tap-hint{
+    margin-top:14px;
+    font-size:0.72rem;
+    letter-spacing:2px;
+    color:rgba(240,220,160,0.75);
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .tap-hint::before,.tap-hint::after{
+    content:"";
+    width:26px;height:1px;
+    background:rgba(240,220,160,0.5);
+  }
+
+  /* ---------- BOARDING PASS ---------- */
+  #boarding{
+    margin-top:22px;
+    background:var(--cream);
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+    pointer-events:none;
+  }
+  .stage.open #passport{
+    transform: scale(0.94) rotateX(8deg);
+    opacity:0.88;
+  }
+  .stage.open #boarding{
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+  }
+
+  .bp-header{
+    background:linear-gradient(135deg, var(--maroon-2), var(--maroon-1));
+    color:var(--cream);
+    text-align:center;
+    padding:16px 10px 14px;
+    font-family:'Cinzel', serif;
+    font-weight:700;
+    letter-spacing:4px;
+    font-size:clamp(1.1rem, 4.6vw, 1.4rem);
+    position:relative;
+  }
+  .bp-header .sub{
+    display:block;
+    font-family:'EB Garamond', serif;
+    font-weight:400;
+    letter-spacing:1px;
+    font-size:0.72rem;
+    margin-top:4px;
+    color:var(--gold-light);
+    text-transform:none;
+  }
+
+  .bp-body{
+    position:relative;
+    padding:20px 22px 18px;
+    background-image:
+      radial-gradient(circle at 85% 15%, rgba(143,32,41,0.07), transparent 40%),
+      linear-gradient(var(--cream), var(--cream));
+  }
+  .bp-toprow{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    font-family:'Cinzel', serif;
+    font-size:0.68rem;
+    letter-spacing:1.5px;
+    color:var(--maroon-2);
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .bp-toprow div{line-height:1.5;}
+  .bp-toprow .label{color:#9c8463; font-size:0.62rem;}
+
+  .bp-names{
+    text-align:center;
+    margin:6px 0 14px;
+  }
+  .bp-names .names{
+    font-family:'Great Vibes', cursive;
+    font-size:clamp(2rem, 10vw, 2.6rem);
+    color:var(--maroon-3);
+    line-height:1.2;
+  }
+  .bp-names .heart{
+    color:var(--gold);
+    font-size:0.6em;
+    vertical-align:middle;
+    margin:0 6px;
+  }
+
+  .bp-divider{
+    border:none;
+    border-top:1px dashed #c7a96f;
+    margin:14px 0;
+  }
+
+  .bp-line{
+    text-align:center;
+    font-size:0.92rem;
+    line-height:1.7;
+    margin:4px 0;
+  }
+  .bp-line.strong{
+    font-family:'Cinzel', serif;
+    font-weight:700;
+    letter-spacing:1px;
+    color:var(--maroon-2);
+  }
+  .bp-small{
+    text-align:center;
+    font-size:0.78rem;
+    color:#6b5840;
+    letter-spacing:0.3px;
+  }
+
+  .honoree-box{
+    text-align:center;
+    margin:16px 0;
+    padding:14px 10px;
+    border:1px solid rgba(143,32,41,0.25);
+    border-radius:8px;
+    background:rgba(217,178,95,0.08);
+  }
+  .honoree-box .lead{
+    font-size:0.78rem;
+    letter-spacing:1px;
+    color:#8a6d3f;
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .honoree-box .guest-name{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:clamp(1.15rem, 5vw, 1.4rem);
+    color:var(--maroon-1);
+  }
+
+  .bp-details{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px 10px;
+    margin-top:16px;
+    font-family:'Cinzel', serif;
+  }
+  .bp-details .full{grid-column:1 / -1;}
+  .bp-details .k{
+    font-size:0.6rem;
+    letter-spacing:1.5px;
+    color:#9c8463;
+    text-transform:uppercase;
+    margin-bottom:3px;
+  }
+  .bp-details .v{
+    font-size:0.88rem;
+    font-weight:700;
+    color:var(--maroon-2);
+    letter-spacing:0.5px;
+  }
+
+  .bp-rsvp{
+    text-align:center;
+    margin-top:18px;
+    font-size:0.85rem;
+    color:#6b5840;
+  }
+  .bp-rsvp a{
+    color:var(--maroon-2);
+    font-weight:700;
+    text-decoration:none;
+    border-bottom:1px solid var(--maroon-2);
+  }
+
+  /* perforation + stub */
+  .bp-stub-wrap{
+    position:relative;
+    border-top:2px dashed #b99a63;
+    padding-top:0;
+  }
+  .bp-stub-wrap::before{
+    content:"";
+    position:absolute;
+    top:-9px; left:-22px;
+    width:18px;height:18px;
+    background:#1a1a1a;
+    border-radius:50%;
+  }
+  .bp-stub-wrap::after{
+    content:"";
+    position:absolute;
+    top:-9px; right:-22px;
+    width:18px;height:18px;
+    background:#1a1a1a;
+    border-radius:50%;
+  }
+  .bp-stub{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 22px 18px;
+    background:var(--cream-2);
+  }
+  .bp-stub .barcode{
+    display:flex;
+    gap:2px;
+    height:34px;
+    align-items:flex-end;
+  }
+  .bp-stub .barcode span{
+    width:2px;
+    background:var(--maroon-1);
+  }
+  .bp-stub .flight-date{
+    font-family:'Cinzel', serif;
+    font-weight:900;
+    font-size:1.6rem;
+    color:var(--maroon-2);
+    text-align:right;
+    line-height:1.1;
+  }
+  .bp-stub .flight-date small{
+    display:block;
+    font-size:0.6rem;
+    font-weight:500;
+    letter-spacing:1.5px;
+    color:#8a6d3f;
+  }
+
+  .footer-note{
+    text-align:center;
+    color:rgba(240,220,160,0.6);
+    font-size:0.72rem;
+    letter-spacing:1px;
+    margin-top:24px;
+    font-family:'EB Garamond', serif;
+  }
+
+  @media (max-width:360px){
+    .bp-body{padding:18px 14px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+
+  <!-- PASSPORT COVER -->
+  <div class="card" id="passport" onclick="openInvite()">
+    <div class="border-frame"></div>
+    <div class="content">
+      <div class="passport-title">PASSPORT</div>
+      <div class="passport-subtitle">Homecoming Invitation</div>
+
+      <svg class="emblem" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="78" stroke="#f0dca0" stroke-width="2" stroke-dasharray="4 5" opacity="0.8"/>
+        <g opacity="0.55" fill="#f0dca0">
+          <path d="M55 70 C70 55, 95 50, 115 58 C105 62, 95 68, 92 78 C85 75, 70 74, 55 70Z"/>
+          <path d="M125 60 C140 65, 150 80, 148 98 C142 90, 134 84, 124 83 C126 75, 127 67, 125 60Z"/>
+          <path d="M60 120 C65 135, 80 145, 98 143 C92 136, 88 127, 90 117 C80 120, 68 120, 60 120Z"/>
+          <path d="M130 118 C145 122, 155 135, 152 150 C145 143, 136 139, 127 140 C130 133, 131 125, 130 118Z"/>
+          <path d="M95 90 C105 88, 118 92, 122 102 C114 100, 104 102, 98 108 C96 101, 95 95, 95 90Z"/>
+        </g>
+        <g transform="translate(100,102) rotate(-18)">
+          <path d="M-48 0 L-18 -4 L0 -22 L8 -20 L0 -4 L22 -6 L34 -14 L40 -10 L30 2 L40 6 L34 14 L22 8 L0 6 L8 22 L0 24 L-18 6 Z"
+                fill="#efe0b4" stroke="#caa84f" stroke-width="1"/>
+        </g>
+        <path d="M22 100 A78 78 0 0 1 150 55" stroke="#f0dca0" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.7"/>
+        <g transform="translate(150,55) rotate(-35)">
+          <path d="M0 -10 L4 0 L16 4 L16 7 L4 5 L0 15 L4 17 L4 19 L-2 18 L-5 10 L-9 18 L-13 18 L-11 10 L-15 5 L-15 2 L-9 4 L-5 -6 Z"
+                fill="#f0dca0" opacity="0.9"/>
+        </g>
+      </svg>
+
+      <div class="passport-names">
+        KANISHKA
+        <span class="passport-amp">&amp;</span>
+        HASHINI
+      </div>
+
+      <div class="passport-tagline">"Love is in the air"</div>
+      <div class="passport-date">26<sup>TH</sup> DECEMBER 2026</div>
+
+      <div class="tap-hint">Tap to open</div>
+    </div>
+  </div>
+
+  <!-- BOARDING PASS -->
+  <div class="card" id="boarding">
+    <div class="bp-header">
+      BOARDING PASS
+      <span class="sub">Love Airways &bull; Homecoming of Kanishka &amp; Hashini</span>
+    </div>
+
+    <div class="bp-body">
+      <div class="bp-toprow">
+        <div><span class="label">Passenger</span><br><span id="guestLine">Mr. &amp; Mrs. Guest</span></div>
+        <div style="text-align:right"><span class="label">Join Us</span><br>In our greatest adventure yet!</div>
+      </div>
+
+      <div class="bp-names">
+        <div class="names">Kanishka <span class="heart">&#10084;</span> Hashini</div>
+      </div>
+
+      <hr class="bp-divider">
+
+      <p class="bp-line">Son of</p>
+      <p class="bp-line strong">Mr. &amp; Mrs. Priyantha Anuruddha</p>
+      <p class="bp-small">(Polgahawela)</p>
+
+      <p class="bp-line" style="margin-top:12px;">Daughter of</p>
+      <p class="bp-line strong">Mr. &amp; Mrs. Sarath Premachandra</p>
+      <p class="bp-small">(Gokarella)</p>
+
+      <hr class="bp-divider">
+
+      <p class="bp-small" style="text-align:center;">
+        Together with their families<br>
+        request the pleasure of the company of
+      </p>
+
+      <div class="honoree-box">
+        <div class="lead">Esteemed Guest</div>
+        <div class="guest-name" id="guestName">Mr. &amp; Mrs. Guest</div>
+      </div>
+
+      <p class="bp-small" style="text-align:center;">&amp; Family<br>at the Homecoming of their children</p>
+
+      <div class="bp-details">
+        <div>
+          <div class="k">Destination</div>
+          <div class="v">Manora Residence</div>
+        </div>
+        <div>
+          <div class="k">Boarding Time</div>
+          <div class="v">10.00 AM &ndash; 4.00 PM</div>
+        </div>
+        <div class="full">
+          <div class="k">Venue</div>
+          <div class="v">Grand Ballroom, Alawwa</div>
+        </div>
+      </div>
+
+      <div class="bp-rsvp">
+        RSVP &mdash; Mr. Priyantha &bull; <a href="tel:+94476720873" onclick="return false;">+94 76 720 8735</a>
+      </div>
+    </div>
+
+    <div class="bp-stub-wrap">
+      <div class="bp-stub">
+        <div class="barcode" id="barcode"></div>
+        <div class="flight-date">26<small>DECEMBER 2026</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">With love, Kanishka &amp; Hashini</div>
+</div>
+
+<script>
+  // build a pseudo-random barcode
+  (function(){
+    var bc = document.getElementById('barcode');
+    var widths = [1,1,2,1,3,1,1,2,1,1,3,2,1,1,2,1,1,3,1,2,1,1,2,1];
+    widths.forEach(function(w,i){
+      var bar = document.createElement('span');
+      bar.style.width = w + 'px';
+      bar.style.height = (18 + (i % 3) * 6) + 'px';
+      bc.appendChild(bar);
+    });
+  })();
+
+  function getParam(name){
+    var params = new URLSearchParams(window.location.search);
+    return params.get(name);
+  }
+
+  (function personalize(){
+    var title = getParam('title'); // Mr, Mrs, Miss, Family
+    var name = getParam('name');
+    var titleMap = {
+      'Mr': 'Mr.',
+      'Mrs': 'Mrs.',
+      'Miss': 'Miss',
+      'Family': 'The'
+    };
+    var display = 'Mr. &amp; Mrs. Guest';
+    if (name) {
+      var prefix = titleMap[title] || 'Mr. &amp; Mrs.';
+      if (title === 'Family') {
+        display = name + ' Family';
+      } else {
+        display = prefix + ' ' + name;
+      }
+    }
+    document.getElementById('guestName').innerHTML = display;
+    document.getElementById('guestLine').innerHTML = display;
+  })();
+
+  function openInvite(){
+    document.getElementById('stage').classList.add('open');
+    setTimeout(function(){
+      document.getElementById('boarding').scrollIntoView({behavior:'smooth', block:'start'});
+    }, 350);
+  }
+</script>
+
+</body>
+</html>
