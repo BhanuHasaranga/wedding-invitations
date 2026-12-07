@@ -220,8 +220,8 @@
     background-size:150% auto;
     background-position:32% 55%;
     background-repeat:no-repeat;
-    opacity:0.3;
-    filter:saturate(1.1) brightness(1.15);
+    opacity:0.18;
+    filter:saturate(0.9) brightness(1.3);
     z-index:0;
   }
 
@@ -230,20 +230,10 @@
     position:absolute;
     top:0; bottom:0;
     left:78%;
-    border-left:2px dashed #c9a37e;
+    border-left:2px dashed #3a3a3a;
     z-index:3;
+    opacity:0.55;
   }
-  .bp-perforation::before,.bp-perforation::after{
-    content:"";
-    position:absolute;
-    left:50%;
-    width:16px; height:16px;
-    background:#1a1a1a;
-    border-radius:50%;
-    transform:translateX(-50%);
-  }
-  .bp-perforation::before{ top:-9px; }
-  .bp-perforation::after{ bottom:-9px; }
 
   .bp-main{
     position:absolute;
@@ -259,9 +249,8 @@
   }
 
   .bp-header-row{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
+    position:relative;
+    text-align:center;
     font-family:'Cinzel', serif;
     font-weight:900;
     letter-spacing:0.5px;
@@ -270,50 +259,69 @@
     color:#1a1a1a;
     line-height:1.5;
   }
+  .bp-header-row .bp-left{
+    position:absolute;
+    left:0; top:0;
+    text-align:left;
+  }
   .bp-header-row .sub{
     display:block;
     font-family:'EB Garamond', serif;
     font-weight:400;
     text-transform:none;
     font-style:italic;
-    color:#8a6d3f;
+    color:#1a1a1a;
+  }
+  .bp-header-row .bp-homecoming{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .bp-header-row .bp-homecoming::before,
+  .bp-header-row .bp-homecoming::after{
+    content:"";
+    width:clamp(18px, 4vw, 34px);
+    height:1px;
+    background:#1a1a1a;
+  }
+
+  .bp-stamp{
+    position:absolute;
+    top:-2%;
+    right:2%;
+    width:72px;
+    max-width:17%;
+    opacity:0.9;
+    filter:sepia(1) saturate(4) hue-rotate(-50deg) brightness(0.75);
+    z-index:1;
+    pointer-events:none;
   }
 
   .bp-names{
     position:relative;
     text-align:center;
-  }
-  .bp-stamp{
-    position:absolute;
-    top:1%;
-    right:1%;
-    width:72px;
-    max-width:16%;
-    transform:rotate(-6deg);
-    opacity:0.85;
-    filter:sepia(1) saturate(4) hue-rotate(-50deg) brightness(0.75);
-    z-index:1;
-    pointer-events:none;
+    z-index:2;
   }
   .bp-names .names{
-    position:relative;
-    z-index:2;
     font-family:'Alex Brush', cursive;
     font-size:clamp(1.05rem, 4vw, 2.1rem);
-    color:var(--maroon-3);
+    color:#c81e2d;
     line-height:1;
   }
   .bp-names .heart{
-    color:var(--gold);
-    font-size:0.55em;
+    display:inline-block;
+    width:0.5em;
+    height:0.42em;
     vertical-align:middle;
-    margin:0 3px;
+    margin:0 2px;
+    position:relative;
+    top:-0.05em;
   }
 
   .bp-parents{
     text-align:center;
     font-size:clamp(0.4rem, 1.2vw, 0.66rem);
-    line-height:1.45;
+    line-height:1.5;
   }
   .bp-parents p{margin:0.1em 0;}
   .bp-parents .lbl{
@@ -322,15 +330,18 @@
     color:#1a1a1a;
   }
   .bp-parents .nm{
+    display:block;
     font-family:'Cinzel', serif;
     font-weight:900;
     letter-spacing:0.3px;
     color:#1a1a1a;
   }
   .bp-parents .vlg{
+    display:block;
     font-size:0.85em;
-    color:#6b5840;
-    font-style:italic;
+    color:#1a1a1a;
+    font-weight:700;
+    letter-spacing:0.5px;
   }
 
   .bp-invite{
@@ -338,30 +349,29 @@
     font-size:clamp(0.36rem, 1.05vw, 0.56rem);
     letter-spacing:0.3px;
     font-weight:700;
+    text-transform:uppercase;
     color:#1a1a1a;
-    line-height:1.4;
+    line-height:1.5;
   }
 
   .bp-guest-line{
     text-align:center;
-    font-size:clamp(0.42rem, 1.3vw, 0.7rem);
+    font-size:clamp(0.36rem, 1.05vw, 0.56rem);
+    font-weight:700;
+    letter-spacing:0.3px;
+    text-transform:uppercase;
+    color:#1a1a1a;
+    white-space:nowrap;
   }
   .bp-guest-line .fill{
     display:inline-block;
-    min-width:38%;
-    border-bottom:1px dotted var(--maroon-2);
-    font-family:'Playfair Display', serif;
+    min-width:34%;
+    border-bottom:1px dotted #1a1a1a;
+    font-family:'EB Garamond', serif;
     font-weight:700;
     color:var(--maroon-1);
     padding:0 6px 2px;
-  }
-  .bp-guest-line .and-fam{
-    display:block;
-    margin-top:0.25em;
-    font-size:0.82em;
-    font-weight:700;
-    color:#1a1a1a;
-    letter-spacing:0.3px;
+    text-transform:none;
   }
 
   .bp-closing{
@@ -369,6 +379,7 @@
     font-size:clamp(0.36rem, 1.05vw, 0.56rem);
     letter-spacing:0.3px;
     font-weight:700;
+    text-transform:uppercase;
     color:#1a1a1a;
   }
 
@@ -382,32 +393,48 @@
   .bp-details{
     display:flex;
     justify-content:space-between;
+    align-items:flex-start;
     font-family:'Cinzel', serif;
     text-align:left;
   }
   .bp-details .k{
     font-size:clamp(0.3rem, 0.9vw, 0.44rem);
     letter-spacing:0.8px;
-    font-weight:900;
+    font-weight:700;
     color:#1a1a1a;
     text-transform:uppercase;
+    font-family:'EB Garamond', serif;
+    font-style:italic;
   }
   .bp-details .v{
-    font-size:clamp(0.38rem, 1.15vw, 0.6rem);
-    font-weight:700;
-    color:var(--maroon-2);
-    line-height:1.4;
+    font-size:clamp(0.36rem, 1.05vw, 0.56rem);
+    font-weight:900;
+    color:#1a1a1a;
+    line-height:1.5;
+    text-transform:uppercase;
+  }
+  .bp-details .right-col{
+    text-align:right;
   }
 
   .bp-rsvp{
-    text-align:center;
+    text-align:right;
     font-size:clamp(0.32rem, 0.95vw, 0.5rem);
     font-weight:700;
     color:#1a1a1a;
+    text-transform:uppercase;
+    margin-top:0.4em;
+  }
+  .bp-rsvp .lbl{
+    display:block;
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    font-weight:700;
+    text-transform:none;
   }
   .bp-rsvp a{
-    color:var(--maroon-2);
-    font-weight:700;
+    color:#1a1a1a;
+    font-weight:900;
     text-decoration:none;
   }
 
@@ -427,51 +454,60 @@
     font-family:'Cinzel', serif;
     font-weight:900;
     letter-spacing:0.5px;
-    font-size:clamp(0.32rem, 1vw, 0.48rem);
+    font-size:clamp(0.52rem, 1.7vw, 0.78rem);
     color:#1a1a1a;
-    line-height:1.5;
+    line-height:1.4;
     text-transform:uppercase;
   }
+  .bp-stub-header .sub{
+    display:block;
+    margin-top:0.35em;
+    font-family:'EB Garamond', serif;
+    font-weight:700;
+    font-style:normal;
+    letter-spacing:0.3px;
+    font-size:clamp(0.32rem, 1vw, 0.46rem);
+    line-height:1.5;
+  }
   .bp-stub-date{
-    font-family:'Cinzel', serif;
+    font-family:'Montserrat','EB Garamond', sans-serif;
   }
   .bp-stub-date .month{
     display:block;
-    font-weight:900;
-    letter-spacing:0.5px;
-    font-size:clamp(0.7rem, 2.4vw, 1.2rem);
+    font-weight:700;
+    letter-spacing:1px;
+    font-size:clamp(0.75rem, 2.6vw, 1.3rem);
     color:#1a1a1a;
-    margin-bottom:2%;
+    margin-bottom:4%;
   }
   .bp-stub-date .num-box{
     display:inline-block;
-    font-weight:900;
-    font-size:clamp(1.1rem, 3.6vw, 2rem);
+    font-weight:700;
+    font-size:clamp(1.3rem, 4.4vw, 2.4rem);
     color:var(--maroon-2);
-    border:2px solid var(--maroon-2);
-    border-radius:8px;
-    padding:0 10%;
+    border:1.5px solid #1a1a1a;
+    border-radius:10px;
+    padding:0 11%;
     line-height:1.3;
   }
   .bp-stub-date .year{
     display:block;
-    margin-top:4%;
-    font-size:clamp(0.32rem, 0.95vw, 0.46rem);
-    letter-spacing:1px;
+    margin-top:6%;
+    font-size:clamp(0.34rem, 1vw, 0.48rem);
+    letter-spacing:4px;
     font-weight:700;
     color:#1a1a1a;
   }
   .bp-stub-barcode{
     display:flex;
-    gap:1px;
+    gap:1.5px;
     align-items:flex-end;
-    height:26%;
+    height:22%;
     width:100%;
     justify-content:center;
   }
   .bp-stub-barcode span{
-    background:var(--maroon-1);
-    width:2px;
+    background:#1a1a1a;
     height:100%;
   }
 
@@ -554,24 +590,28 @@
       <img class="bp-stamp" src="assets/air-mail-stamp.png" alt="">
 
       <div class="bp-header-row">
-        <div>Boarding Pass<span class="sub">Love Airways</span></div>
-        <div style="text-align:right">Homecoming of</div>
+        <div class="bp-left">Boarding Pass<span class="sub">Love Airways</span></div>
+        <div class="bp-homecoming">Homecoming of</div>
       </div>
 
       <div class="bp-names">
-        <div class="names">Kanishka <span class="heart">&#10084;</span> Hashini</div>
+        <div class="names">Kanishka
+          <svg class="heart" viewBox="0 0 40 34" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 31 C6 21 2 13 2 8 C2 3 6 1 10 1 C14 1 18 4 20 9 C22 4 26 1 30 1 C34 1 38 3 38 8 C38 13 34 21 20 31 Z"
+                  fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+          Hashini</div>
       </div>
 
       <div class="bp-parents">
-        <p><span class="lbl">Son of</span> <span class="nm">Mr. &amp; Mrs. Priyantha Anuruddha</span> <span class="vlg">(Polgahawela)</span></p>
-        <p><span class="lbl">Daughter of</span> <span class="nm">Mr. &amp; Mrs. Sarath Premachandra</span> <span class="vlg">(Gokarella)</span></p>
+        <p><span class="lbl">Son of</span><span class="nm">Mr. &amp; Mrs. Priyantha Anuruddha</span><span class="vlg">(Polgahawela)</span></p>
+        <p><span class="lbl">Daughter of</span><span class="nm">Mr. &amp; Mrs. Sarath Premachandra</span><span class="vlg">(Gokarella)</span></p>
       </div>
 
       <div class="bp-invite">Together with their families<br>request the pleasure of the company of</div>
 
       <div class="bp-guest-line">
-        <span class="fill" id="guestName">Mr. &amp; Mrs. Guest</span>
-        <span class="and-fam">&amp; Family</span>
+        <span id="guestPrefix">Mr. &amp; Mrs. / Miss.</span> <span class="fill" id="guestName">Guest</span> &amp; Family
       </div>
 
       <div class="bp-closing">at the Homecoming of their children</div>
@@ -581,21 +621,18 @@
       <div class="bp-details">
         <div>
           <div class="k">Destination</div>
-          <div class="v">Manora Residence<br>Grand Ballroom <span style="font-style:italic;">(Alawwa)</span></div>
+          <div class="v">At Manora Residence<br>Grand Ballroom<br>(Alawwa)</div>
         </div>
-        <div>
+        <div class="right-col">
           <div class="k">Boarding Time</div>
-          <div class="v">10.00 AM&ndash;4.00 PM</div>
+          <div class="v">10 : 00 A.M To 04.00 P.M</div>
+          <div class="bp-rsvp"><span class="lbl">RSVP</span>Mr. Priyantha &ndash; <a href="tel:+94767208735" onclick="return false;">+9476 7208735</a></div>
         </div>
-      </div>
-
-      <div class="bp-rsvp">
-        RSVP &mdash; Mr. Priyantha &bull; <a href="tel:+94476720873" onclick="return false;">+94 76 720 8735</a>
       </div>
     </div>
 
     <div class="bp-stub">
-      <div class="bp-stub-header">Join Us<span class="sub" style="font-style:italic;">in our greatest<br>adventure yet!</span></div>
+      <div class="bp-stub-header">Join Us<span class="sub">in our greatest<br>adventure yet !</span></div>
       <div class="bp-stub-date">
         <span class="month">December</span>
         <span class="num-box">26</span>
@@ -627,22 +664,17 @@
   (function personalize(){
     var title = getParam('title'); // Mr, Mrs, Miss, Family
     var name = getParam('name');
-    var titleMap = {
-      'Mr': 'Mr.',
-      'Mrs': 'Mrs.',
-      'Miss': 'Miss',
-      'Family': 'The'
-    };
-    var display = 'Mr. &amp; Mrs. Guest';
+    var prefixEl = document.getElementById('guestPrefix');
+    var display = 'Guest';
     if (name) {
-      var prefix = titleMap[title] || 'Mr. &amp; Mrs.';
       if (title === 'Family') {
-        display = name + ' Family';
+        prefixEl.style.display = 'none';
+        display = name;
       } else {
-        display = prefix + ' ' + name;
+        display = name;
       }
     }
-    document.getElementById('guestName').innerHTML = display;
+    document.getElementById('guestName').textContent = display;
   })();
 
   function openInvite(){
