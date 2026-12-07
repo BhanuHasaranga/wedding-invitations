@@ -25,10 +25,25 @@
   *{box-sizing:border-box;}
   html,body{
     margin:0;padding:0;
-    background:#1a1a1a;
+    background:
+      radial-gradient(ellipse at 15% 90%, rgba(216,27,96,0.10), transparent 55%),
+      linear-gradient(180deg, #fff5f8 0%, #ffe9f0 100%);
     font-family:'EB Garamond', serif;
     min-height:100%;
     color:var(--maroon-1);
+    position:relative;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:url('assets/love-route-bg.png');
+    background-repeat:no-repeat;
+    background-position:center;
+    background-size:cover;
+    opacity:0.9;
   }
   body{
     display:flex;
@@ -41,6 +56,7 @@
     width:100%;
     max-width: calc(210 * var(--mm));
     position:relative;
+    z-index:1;
     perspective:2200px;
     min-height: calc(125 * var(--mm));
     padding-bottom:0;
