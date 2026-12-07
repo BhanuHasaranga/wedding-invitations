@@ -18,6 +18,9 @@
     --silver-dim:#aeb2b8;
     --cream:#faf3e8;
     --cream-2:#f3e8d6;
+    /* real-world scale: passport 88x125mm, boarding pass (A4-strip style) 210x90mm.
+       1mm = var(--mm) px, shared by both cards so their sizes stay proportional. */
+    --mm: 3.6px;
   }
   *{box-sizing:border-box;}
   html,body{
@@ -35,7 +38,7 @@
   }
   .stage{
     width:100%;
-    max-width:460px;
+    max-width: calc(210 * var(--mm));
     position:relative;
   }
 
@@ -51,7 +54,11 @@
   /* ---------- PASSPORT COVER ---------- */
   #passport{
     cursor:pointer;
-    aspect-ratio: 3 / 4.6;
+    width: calc(88 * var(--mm));
+    max-width:100%;
+    margin-left:auto;
+    margin-right:auto;
+    aspect-ratio: 88 / 125;
     background:
       radial-gradient(ellipse at 28% 16%, rgba(255,255,255,0.14), transparent 45%),
       radial-gradient(ellipse at 100% 100%, rgba(0,0,0,0.35), transparent 50%),
@@ -164,14 +171,15 @@
   /* ---------- BOARDING PASS (original design, built from scratch) ---------- */
   #boarding{
     margin-top:22px;
-    max-width:620px;
+    width: calc(210 * var(--mm));
+    max-width:100%;
     margin-left:auto;
     margin-right:auto;
     opacity:0;
     transform:translateY(24px);
     transition:opacity 0.7s ease, transform 0.7s ease;
     pointer-events:none;
-    aspect-ratio: 1.95 / 1;
+    aspect-ratio: 210 / 90;
     background:var(--cream);
     border-radius:14px;
     box-shadow:0 20px 45px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.35);
@@ -186,7 +194,6 @@
     pointer-events:none;
     z-index:4;
   }
-  .stage{ max-width:560px; }
   .stage.open #passport{
     transform: scale(0.94) rotateX(8deg);
     opacity:0.88;
