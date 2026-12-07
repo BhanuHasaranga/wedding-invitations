@@ -41,9 +41,15 @@
     pointer-events:none;
     background-image:url('assets/love-route-bg.png');
     background-repeat:no-repeat;
-    background-position:center;
-    background-size:cover;
+    background-position:center 12%;
+    background-size:min(1100px, 150%) auto;
     opacity:0.9;
+  }
+  @media (max-width:700px){
+    body::before{
+      background-size:220% auto;
+      background-position:60% 14%;
+    }
   }
   body{
     display:flex;
