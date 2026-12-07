@@ -392,6 +392,16 @@
   .bp-guest-line .fill:empty{
     min-width:34%;
   }
+  .bp-guest-line .strike{
+    position:relative;
+    display:inline-block;
+  }
+  .bp-guest-line .strike::after{
+    content:"";
+    position:absolute;
+    left:-2px; right:-2px; top:50%;
+    border-top:1.4px solid #1a1a1a;
+  }
 
   .bp-closing{
     text-align:center;
@@ -630,7 +640,7 @@
       <div class="bp-invite">Together with their families<br>request the pleasure of the company of</div>
 
       <div class="bp-guest-line">
-        <span id="guestPrefix">Mr. &amp; Mrs. / Miss.</span> <span class="fill" id="guestName">&nbsp;</span> &amp; Family
+        Mr. &amp; Mrs. <span class="strike">/ Miss.</span> <span class="fill" id="guestName">Nadeesh &amp; Asha</span> <span class="strike">&amp; Family</span>
       </div>
 
       <div class="bp-closing">at the Homecoming of their children</div>
@@ -672,21 +682,6 @@
       bar.style.width = w + 'px';
       bc.appendChild(bar);
     });
-  })();
-
-  function getParam(name){
-    var params = new URLSearchParams(window.location.search);
-    return params.get(name);
-  }
-
-  (function personalize(){
-    var title = getParam('title'); // Mr, Mrs, Miss, Family
-    var name = getParam('name');
-    var prefixEl = document.getElementById('guestPrefix');
-    if (name) {
-      if (title === 'Family') { prefixEl.style.display = 'none'; }
-      document.getElementById('guestName').textContent = name;
-    }
   })();
 
   function openInvite(){
