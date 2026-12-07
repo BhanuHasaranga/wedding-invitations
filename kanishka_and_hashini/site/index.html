@@ -25,6 +25,7 @@
   *{box-sizing:border-box;}
   html,body{
     margin:0;padding:0;
+    overflow-x:hidden;
     background:
       radial-gradient(ellipse at 15% 90%, rgba(216,27,96,0.10), transparent 55%),
       linear-gradient(180deg, #fff5f8 0%, #ffe9f0 100%);
@@ -254,7 +255,7 @@
     left:50%;
     cursor:pointer;
     width: calc(210 * var(--mm));
-    max-width:140%;
+    max-width: min(140%, 94vw);
     opacity:1;
     transform:translate(-50%, -50%) rotate(90deg) scale(0.92);
     transition:opacity 0.6s ease 0.25s, transform 0.9s cubic-bezier(.3,.6,.3,1) 0.25s;
