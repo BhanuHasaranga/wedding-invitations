@@ -73,6 +73,12 @@
     min-height: calc(125 * var(--mm) * 0.94);
     padding-bottom: calc(90 * var(--mm) * 0.6);
   }
+  @media (max-width:700px){
+    .stage.open{
+      min-height: 60vw;
+      padding-bottom: 8vw;
+    }
+  }
 
   /* ---------- shared card look ---------- */
   .card{
@@ -280,6 +286,14 @@
     transform:translate(-50%, -42%) rotate(0deg) scale(1);
     pointer-events:auto;
     z-index:3;
+  }
+  @media (max-width:700px){
+    #boarding{
+      max-width: min(140%, 98vw);
+    }
+    .stage.open #boarding{
+      transform:translate(-50%, -50%) rotate(0deg) scale(1);
+    }
   }
 
   /* vertical maroon banner strip running down the left edge */
