@@ -190,39 +190,35 @@
     pointer-events:auto;
   }
 
-  /* top maroon banner with a gentle scalloped bottom edge */
-  .bp-banner{
+  /* vertical maroon banner strip running down the left edge */
+  .bp-side-banner{
     position:absolute;
-    top:0; left:0; right:0;
-    height:13%;
-    background:linear-gradient(135deg, var(--maroon-2), var(--maroon-1));
+    top:0; left:0; bottom:0;
+    width:9%;
+    background:linear-gradient(180deg, var(--maroon-2), var(--maroon-1));
     display:flex;
     align-items:center;
     justify-content:center;
     z-index:3;
   }
-  .bp-banner span{
+  .bp-side-banner span{
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
     font-family:'Cinzel', serif;
     font-weight:700;
-    letter-spacing:clamp(1px, 0.6vw, 4px);
-    font-size:clamp(0.5rem, 2.4vw, 1.05rem);
+    letter-spacing:clamp(1px, 0.5vw, 3px);
+    font-size:clamp(0.42rem, 1.6vw, 0.75rem);
     color:var(--cream);
-    padding-bottom:4%;
-  }
-  .bp-banner-wave{
-    position:absolute;
-    top:100%; left:0; right:0;
-    height:14px;
-    margin-top:-1px;
+    white-space:nowrap;
   }
 
-  /* world map watermark, full-bleed behind the main body */
+  /* world map watermark, confined to the main part only */
   .bp-watermark{
     position:absolute;
-    inset:0;
+    top:0; left:9%; right:22%; bottom:0;
     background-image:url('assets/world-map.webp');
-    background-size:135% auto;
-    background-position:38% 58%;
+    background-size:150% auto;
+    background-position:32% 55%;
     background-repeat:no-repeat;
     opacity:0.3;
     filter:saturate(1.1) brightness(1.15);
@@ -232,7 +228,7 @@
   /* vertical perforation dividing main stub from the right ticket stub */
   .bp-perforation{
     position:absolute;
-    top:13%; bottom:0;
+    top:0; bottom:0;
     left:78%;
     border-left:2px dashed #c9a37e;
     z-index:3;
@@ -251,9 +247,9 @@
 
   .bp-main{
     position:absolute;
-    top:13%; left:0; right:22%; bottom:0;
+    top:0; left:9%; right:22%; bottom:0;
     z-index:2;
-    padding:1.6% 4% 1.2% 5.5%;
+    padding:2% 4% 1.6% 4%;
     display:flex;
     flex-direction:column;
     justify-content:space-evenly;
@@ -286,18 +282,18 @@
   .bp-names{
     position:relative;
     text-align:center;
-    padding-right:8%;
   }
   .bp-stamp{
     position:absolute;
-    top:-18%;
-    right:-14%;
-    width:70px;
-    max-width:20%;
-    transform:rotate(-8deg);
+    top:1%;
+    right:1%;
+    width:72px;
+    max-width:16%;
+    transform:rotate(-6deg);
     mix-blend-mode:multiply;
     filter:sepia(1) saturate(4) hue-rotate(-50deg) brightness(0.75);
-    opacity:0.85;
+    -webkit-mask-image:radial-gradient(circle, #000 62%, transparent 85%);
+    mask-image:radial-gradient(circle, #000 62%, transparent 85%);
     z-index:1;
     pointer-events:none;
   }
@@ -420,7 +416,7 @@
   /* right stub */
   .bp-stub{
     position:absolute;
-    top:13%; right:0; bottom:0; left:78%;
+    top:0; right:0; bottom:0; left:78%;
     z-index:2;
     padding:5% 6%;
     display:flex;
@@ -551,22 +547,20 @@
 
   <!-- BOARDING PASS (original design, built from scratch to match the reference card) -->
   <div class="card" id="boarding">
-    <div class="bp-banner"><span>Love is in the Air</span></div>
-    <svg class="bp-banner-wave" viewBox="0 0 600 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0,0 L600,0 L600,4 C 450,14 150,14 0,4 Z" fill="var(--cream)"/>
-    </svg>
+    <div class="bp-side-banner"><span>Love is in the Air</span></div>
 
     <div class="bp-watermark"></div>
     <div class="bp-perforation"></div>
 
     <div class="bp-main">
+      <img class="bp-stamp" src="assets/air-mail-stamp.jpg" alt="">
+
       <div class="bp-header-row">
         <div>Boarding Pass<span class="sub">Love Airways</span></div>
         <div style="text-align:right">Homecoming of</div>
       </div>
 
       <div class="bp-names">
-        <img class="bp-stamp" src="assets/air-mail-stamp.jpg" alt="">
         <div class="names">Kanishka <span class="heart">&#10084;</span> Hashini</div>
       </div>
 
