@@ -1,25 +1,12 @@
 import random
 from PIL import Image, ImageOps
 
-SRC = r"D:\Projects\wedding-invitations\kanishka_and_hashini\ref\pngtree-pink-heart-png-png-image_11502182.png"
+SRC = r"D:\Projects\wedding-invitations\kanishka_and_hashini\ref\preview-20261125-004714-42b47113.avif"
 OUT = r"D:\Projects\wedding-invitations\kanishka_and_hashini\site\assets\heart-pattern.png"
 
 random.seed(42)
 
-def remove_white_bg(img, threshold=235):
-    img = img.convert("RGBA")
-    datas = img.getdata()
-    new_data = []
-    for r, g, b, a in datas:
-        if r >= threshold and g >= threshold and b >= threshold:
-            new_data.append((r, g, b, 0))
-        else:
-            new_data.append((r, g, b, a))
-    img.putdata(new_data)
-    return img
-
-heart = Image.open(SRC)
-heart = remove_white_bg(heart)
+heart = Image.open(SRC).convert("RGBA")
 
 # trim transparent border
 bbox = heart.getbbox()
