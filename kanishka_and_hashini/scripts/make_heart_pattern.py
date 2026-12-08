@@ -30,9 +30,9 @@ canvas = Image.new("RGBA", (TILE_W, TILE_H), (0, 0, 0, 0))
 
 N_HEARTS = 14
 for _ in range(N_HEARTS):
-    size = random.randint(40, 110)
+    size = random.randint(60, 150)
     angle = random.uniform(0, 360)
-    opacity = random.uniform(0.10, 0.28)
+    opacity = random.uniform(0.55, 0.85)
 
     h = heart.resize((size, int(size * heart.height / heart.width)), Image.LANCZOS)
     h = h.rotate(angle, expand=True, resample=Image.BICUBIC)
