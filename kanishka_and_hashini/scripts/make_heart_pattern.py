@@ -35,7 +35,7 @@ while placed < N_HEARTS and attempts < MAX_ATTEMPTS:
     attempts += 1
     size = random.randint(60, 150)
     angle = random.uniform(0, 360)
-    opacity = random.uniform(0.55, 0.85)
+    opacity = 1.0
 
     h = heart.resize((size, int(size * heart.height / heart.width)), Image.LANCZOS)
     h = h.rotate(angle, expand=True, resample=Image.BICUBIC)
