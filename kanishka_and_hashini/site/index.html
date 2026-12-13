@@ -732,7 +732,7 @@
       <div class="bp-invite">Together with their families<br>request the pleasure of the company of</div>
 
       <div class="bp-guest-line">
-        Mr. &amp; Mrs. <span class="strike">/ Miss.</span> <span class="fill" id="guestName">Nadeesh &amp; Asha</span> <span class="strike">&amp; Family</span>
+        <span id="guestPrefix">Mr. &amp; Mrs.</span> <span class="strike" id="guestMiss">/ Miss.</span> <span class="fill" id="guestName">Nadeesh &amp; Asha</span> <span class="strike" id="guestFamily">&amp; Family</span>
       </div>
 
       <div class="bp-closing">at the Homecoming of their children</div>
@@ -774,6 +774,16 @@
       bar.style.width = w + 'px';
       bc.appendChild(bar);
     });
+  })();
+
+  (function personalizeGuest(){
+    var guest = new URLSearchParams(window.location.search).get('guest');
+    if (!guest) return;
+
+    document.getElementById('guestPrefix').textContent = 'Mr.';
+    document.getElementById('guestName').textContent = guest;
+    document.getElementById('guestMiss').hidden = true;
+    document.getElementById('guestFamily').hidden = true;
   })();
 
   function openInvite(){
